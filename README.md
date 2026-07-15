@@ -52,6 +52,6 @@ Apenas os registros onde **d ≤ dmax** são retornados, garantindo precisão na
 | Método | Endpoint | Descrição |
 | :--- | :--- | :--- |
 | **GET** | /poi | Lista todos os POIs cadastrados. |
-| **GET** | /poi/procurar-proximos | Busca POIs por proximidade (necessário: x, y, dmax). |
-| **POST** | /poi/cadastrar-ponto | Cadastra um novo ponto de interesse. |
+| **GET** | /poi/proximos | Busca POIs por proximidade (necessário: x, y, dmax). |
+| **POST** | /poi/pontos | Cadastra um novo ponto de interesse. |
 | **DELETE** | /poi/{id_ponto} | Apaga um ponto de interesse (necessário: id). |
