@@ -10,7 +10,7 @@ poi_router = APIRouter(prefix="/poi", tags=["poi"])
 
 # rota para listar todos os pontos de interesse cadastrados
 @poi_router.get("/")
-async def listar(session: Session = Depends(pegar_sessao)):
+async def listar_pontos(session: Session = Depends(pegar_sessao)):
     pontos = session.query(POI).all()
     if pontos:
         return pontos
@@ -18,8 +18,8 @@ async def listar(session: Session = Depends(pegar_sessao)):
         return {"mensagem" : "Não há pontos de interesse cadastrados."}
 
 # rota para listar pontos proximos a uma coordenada x y
-@poi_router.get("/procurar-proximos")
-async def procurar_proximos(x: int, y: int, d_max: int, session: Session = Depends(pegar_sessao)):
+@poi_router.get("/proximos")
+async def buscar_proximos(x: int, y: int, d_max: int, session: Session = Depends(pegar_sessao)):
     pontos = session.query(POI).all()
     proximos = list()
     for i in pontos:
@@ -34,8 +34,8 @@ async def procurar_proximos(x: int, y: int, d_max: int, session: Session = Depen
         return {"mensagem" : "Não há pontos de interesse próximos."}
     
 # rota para cadastrar ponto de interesse
-@poi_router.post("/cadastrar-ponto", status_code=status.HTTP_201_CREATED)
-async def cadastrar(poischema: POISchema, session: Session = Depends(pegar_sessao)):
+@poi_router.post("/pontos", status_code=status.HTTP_201_CREATED)
+async def criar_ponto(poischema: POISchema, session: Session = Depends(pegar_sessao)):
     # filtro: vírgula representa o "AND"
     ponto = session.query(POI).filter(POI.x == poischema.x, POI.y == poischema.y).first()
     
@@ -48,7 +48,7 @@ async def cadastrar(poischema: POISchema, session: Session = Depends(pegar_sessa
         return {"mensagem":f"Ponto {poischema.nome} : ({poischema.x}, {poischema.y}) cadastrado com sucesso."}
 
 @poi_router.delete("/{id_ponto}")
-async def apagar_ponto(id_ponto: int, session: Session = Depends(pegar_sessao)):
+async def excluir_ponto(id_ponto: int, session: Session = Depends(pegar_sessao)):
     ponto = session.query(POI).filter(POI.id == id_ponto).first()
 
     if not ponto:
